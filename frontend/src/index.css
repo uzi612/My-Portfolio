@@ -1,0 +1,113 @@
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/inter-tight";
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Inter Tight Variable", "Inter Variable", ui-sans-serif, sans-serif;
+
+  --color-ember-300: #ffb37a;
+  --color-ember-400: #ff8a42;
+  --color-ember-500: #ff5c16;
+  --color-ember-600: #e8430c;
+
+  --color-ink-950: #0a0908;
+  --color-ink-900: #100e0c;
+  --color-ink-800: #171310;
+  --color-ink-700: #211b17;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ink-950 font-sans text-zinc-100 antialiased;
+  }
+
+  ::selection {
+    background: var(--color-ember-500);
+    color: var(--color-ink-950);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ember-400);
+    outline-offset: 3px;
+  }
+}
+
+/* --- Surfaces ------------------------------------------------------------ */
+
+.page-backdrop {
+  background:
+    radial-gradient(90rem 40rem at 50% -10%, #ff7a1a 0%, transparent 60%),
+    linear-gradient(180deg, #f9621a 0%, #c9400f 10%, #7a260d 24%, #2a1008 48%, #0a0908 68%);
+}
+
+.hero-surface {
+  background:
+    radial-gradient(120% 110% at 12% -5%, #ffb066 0%, transparent 55%),
+    radial-gradient(90% 90% at 88% 8%, #ff7a1a 0%, transparent 58%),
+    linear-gradient(135deg, #ff6a00 0%, #e2430f 46%, #7e1a06 100%);
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.5) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.5) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(75% 70% at 60% 30%, black 0%, transparent 100%);
+  opacity: 0.08;
+}
+
+/* --- Motion -------------------------------------------------------------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 800ms var(--ease-out-expo),
+    transform 800ms var(--ease-out-expo);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 44s linear infinite;
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .animate-marquee {
+    animation: none;
+  }
+}
